@@ -1,0 +1,30 @@
+name: Expand website source archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "time-with-kp-source (1).zip"
+      - ".github/workflows/expand-source.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website source
+        run: |
+          unzip -o "time-with-kp-source (1).zip" -d .
+          rm -f "time-with-kp-source (1).zip"
+      - name: Commit extracted website files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract TIME WITH KP website source"
+            git push
+          fi
