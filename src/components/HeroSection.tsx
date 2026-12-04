@@ -78,28 +78,30 @@ export const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* 16:8 Banner Section */}
+        {/* 960x350 Cover Banner Section */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full"
+          className="w-full max-w-[986px] mx-auto"
         >
           <div className="rounded-2xl bg-[#151515] border border-white/12 p-2 sm:p-3 shadow-2xl">
-            <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-[#04102E] flex items-center justify-center">
-              {/* Subtle flanking acoustic lines inside the 16:8 canvas */}
+            <div className="relative w-full max-w-[960px] aspect-[960/350] mx-auto overflow-hidden rounded-xl bg-[#14041C] flex items-center justify-center">
+              {/* Subtle atmospheric purple radial backdrop */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,184,255,0.10)_0%,rgba(4,16,46,0.92)_58%,#080808_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.16)_0%,rgba(20,4,28,0.92)_62%,#080808_100%)]"
               />
 
               {!bannerError ? (
                 <img
                   src={BRAND_INFO.bannerPath}
-                  alt="TIME WITH KP — Official artist banner artwork featuring Kaykobad Prodhan singing into a studio microphone"
+                  alt="TIME WITH KP — Official artist cover banner featuring a purple spotlight silhouette and Time with KP lettering"
+                  width={960}
+                  height={350}
                   referrerPolicy="no-referrer"
                   onError={() => setBannerError(true)}
-                  className="relative z-10 h-full w-auto max-w-full object-contain select-none"
+                  className="relative z-10 w-full h-full object-cover object-center select-none"
                 />
               ) : (
                 <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-8 text-center">
